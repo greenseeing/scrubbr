@@ -24,8 +24,16 @@ class TestCasingAndSeparatorVariants:
 class TestWidenedStems:
     @pytest.mark.parametrize(
         "keyword",
-        ["bearer", "authorization", "credential", "credentials", "oauth",
-         "connection_string", "DATABASE_URL", "connection-string"],
+        [
+            "bearer",
+            "authorization",
+            "credential",
+            "credentials",
+            "oauth",
+            "connection_string",
+            "DATABASE_URL",
+            "connection-string",
+        ],
     )
     def test_a_widened_strong_stem_fires(self, keyword: str) -> None:
         assert SECRET not in scrub(f"{keyword}={SECRET}").text, f"{keyword} did not fire"

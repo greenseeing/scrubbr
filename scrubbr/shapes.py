@@ -26,14 +26,13 @@ def shannon_entropy(value: str) -> float:
         return 0.0
     return -sum((n / total) * math.log2(n / total) for n in counts.values())
 
+
 # Length bounds are load-bearing, not cosmetic: an unbounded local part rescans the whole
 # remaining run at every start position looking for an `@`, which is O(n^2) across a large
 # dump (a ReDoS wedge). RFC 5321 caps the local part at 64 octets and a label at 63, so the
 # bounds keep the per-position scan constant while still matching every real address.
 EMAIL_PATTERN = r"[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,255}\.[A-Za-z]{2,63}"
-UUID_PATTERN = (
-    r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
-)
+UUID_PATTERN = r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
 HEX_PATTERN = rf"[0-9A-Fa-f]{{{HEX_MIN_CHARS},}}"
 
 _HEX = re.compile(HEX_PATTERN)
@@ -213,8 +212,7 @@ def mint(kind: Kind, normalized: str, rng: random.Random, index: int) -> str:
             return ":".join(rng.randbytes(1).hex() for _ in range(groups))
         case Kind.JWT:
             return ".".join(
-                _random_from(rng, BASE64URL, max(len(part), 8))
-                for part in normalized.split(".")
+                _random_from(rng, BASE64URL, max(len(part), 8)) for part in normalized.split(".")
             )
         case Kind.CRYPT_HASH:
             head, salt, digest = normalized.rsplit("$", 2)

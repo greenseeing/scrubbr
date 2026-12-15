@@ -45,9 +45,7 @@ def test_verbose_adds_a_table_with_one_row_per_distinct_value() -> None:
 
 def test_rows_are_ordered_by_sensitivity_then_frequency() -> None:
     other_mac = _finding(Kind.MAC, "ff:ee:dd:cc:bb:aa", "12:34:56:78:9a:bc")
-    lines = render_report(
-        _result((EMAIL, MAC, other_mac, other_mac)), verbose=True, width=80
-    )
+    lines = render_report(_result((EMAIL, MAC, other_mac, other_mac)), verbose=True, width=80)
     rows = lines[4:]
     assert [row.split()[0] for row in rows] == ["mac", "mac", "email"]
     assert "ff:ee:dd:cc:bb:aa" in rows[0], "within a kind the most frequent value comes first"

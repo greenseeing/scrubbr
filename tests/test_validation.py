@@ -14,7 +14,9 @@ class TestGithubChecksumDowngrade:
     def test_a_valid_checksum_token_stays_scrub(self) -> None:
         result = scrub(f"token {GITHUB_PAT} used")
         assert GITHUB_PAT not in result.text
-        assert any(f.text == GITHUB_PAT and f.disposition is Disposition.SCRUB for f in result.findings)
+        assert any(
+            f.text == GITHUB_PAT and f.disposition is Disposition.SCRUB for f in result.findings
+        )
 
     def test_a_failing_checksum_token_is_downgraded_to_warn_not_dropped(self) -> None:
         result = scrub(f"token {GITHUB_PAT_BADSUM} used")

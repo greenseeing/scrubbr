@@ -236,8 +236,12 @@ STRUCTURAL_RULES: tuple[Rule, ...] = (
         validator=valid_jwt,
         downgrade_reason="malformed jwt (does not parse; still flagged)",
     ),
-    Rule("disk_id", Kind.DISK_ID, r"/dev/disk/by-id/(?P<disk_id_val>[A-Za-z0-9._:+-]+)",
-         value_group="disk_id_val"),
+    Rule(
+        "disk_id",
+        Kind.DISK_ID,
+        r"/dev/disk/by-id/(?P<disk_id_val>[A-Za-z0-9._:+-]+)",
+        value_group="disk_id_val",
+    ),
     # 8+ colon-hex groups: a digest fingerprint, never a MAC.
     Rule(
         "fingerprint",
@@ -484,9 +488,7 @@ def _literal_rules(
     # pulled from a declared wrapper. It folds case: the same key id is logged 1b22.. by one
     # tool and 1B22.. by another, and the case-folding REDACTED key then maps both spellings
     # to one surrogate rather than leaving the differently-cased copy in the clear.
-    literals.extend(
-        (value, kind, False, kind is Kind.REDACTED) for value, kind in promoted
-    )
+    literals.extend((value, kind, False, kind is Kind.REDACTED) for value, kind in promoted)
     # Longest first: a username is frequently a substring of the hostname ("dev" inside
     # "dev-thinkpad"), and the longer match has to win at that position.
     literals.sort(key=lambda entry: len(entry[0]), reverse=True)

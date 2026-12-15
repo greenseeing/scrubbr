@@ -59,9 +59,7 @@ def scrub(
 
     promoted = _promotions(findings)
     if promoted:
-        findings, replacements, warnings = _sweep(
-            text, identity, promoted, book, keep, overrides
-        )
+        findings, replacements, warnings = _sweep(text, identity, promoted, book, keep, overrides)
 
     out, written = _splice(text, replacements)
     residuals = find_residuals(out, written, warnings)

@@ -85,7 +85,10 @@ class TestFixedPoint:
         [
             ("connecting to prod-db-07", LocalIdentity(extra=("prod-db-07",))),
             ("host prod-db-07", LocalIdentity(roles=(("prod-db-07", Kind.HOSTNAME),))),
-            ("alice paged bob", LocalIdentity(roles=(("alice", Kind.PERSON), ("bob", Kind.PERSON)))),
+            (
+                "alice paged bob",
+                LocalIdentity(roles=(("alice", Kind.PERSON), ("bob", Kind.PERSON))),
+            ),
             ("mail alice@example.com and bob@example.org", LocalIdentity()),
             ("peer 81.2.69.142", LocalIdentity()),
             ("addr 2a00:1450:4009:80f::200e", LocalIdentity()),

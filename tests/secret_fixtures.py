@@ -116,7 +116,9 @@ AZURE_ACCOUNT_KEY = "Account" + "Key=" + AZURE_ACCOUNT_KEY_SECRET + "=="
 SLACK_WEBHOOK_SECRET = _body(48)
 SLACK_WEBHOOK = "https://hooks.slack.com/" + "services/" + SLACK_WEBHOOK_SECRET
 DISCORD_WEBHOOK_SECRET = _body(20)
-DISCORD_WEBHOOK = "https://discord.com/api/webhooks/" + "123456789012345678" + "/" + DISCORD_WEBHOOK_SECRET
+DISCORD_WEBHOOK = (
+    "https://discord.com/api/webhooks/" + "123456789012345678" + "/" + DISCORD_WEBHOOK_SECRET
+)
 
 # Twilio Account SID: AC + 32 hex. A PUBLIC identifier -- deliberately NOT scrubbed.
 TWILIO_AC_SID = "AC" + _HEX * 2
