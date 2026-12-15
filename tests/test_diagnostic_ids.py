@@ -54,7 +54,10 @@ class TestHardwareSerials:
             ("Serial Number: PF0ABC123", "PF0ABC123"),
             ("board_serial=CZC1234ABC", "CZC1234ABC"),
             ("nvme id: eui.0025385b71b0125a", "0025385b71b0125a"),
-            ("iscsi iqn.1993-08.org.debian:01:a1b2c3d4e5f6", "iqn.1993-08.org.debian:01:a1b2c3d4e5f6"),
+            (
+                "iscsi iqn.1993-08.org.debian:01:a1b2c3d4e5f6",
+                "iqn.1993-08.org.debian:01:a1b2c3d4e5f6",
+            ),
             ("disk WWN=0x5000c500a1b2c3d4", "5000c500a1b2c3d4"),
         ],
     )
@@ -90,9 +93,7 @@ class TestCloudAndKernelIds:
 
     def test_two_comma_separated_arns_are_both_scrubbed(self) -> None:
         # A comma-joined ARN list must not collapse into one surrogate, deleting the second.
-        out = scrub(
-            "roles=arn:aws:iam::111111111111:role/A,arn:aws:iam::222222222222:role/B"
-        ).text
+        out = scrub("roles=arn:aws:iam::111111111111:role/A,arn:aws:iam::222222222222:role/B").text
         assert "111111111111" not in out and "222222222222" not in out
 
     def test_a_hand_assigned_link_local_in_an_ip_field_is_kept(self) -> None:
@@ -146,10 +147,10 @@ class TestDiagnosticIdsAreDistinguishableAndIdempotent:
 class TestDiagnosticRulesDoNotBacktrack:
     def test_a_large_adversarial_input_completes_quickly(self) -> None:
         adversarial = (
-            "eui." + "a" * 200_000
-            + "SHA256:" + "b" * 200_000
-            + "ip=" + "1:" * 100_000
-            + "Serial Number: " + "c" * 200_000
+            ("eui." + "a" * 200_000)
+            + ("SHA256:" + "b" * 200_000)
+            + ("ip=" + "1:" * 100_000)
+            + ("Serial Number: " + "c" * 200_000)
         )
         start = time.monotonic()
         scrub(adversarial)

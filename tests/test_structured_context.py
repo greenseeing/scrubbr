@@ -80,7 +80,10 @@ class TestDsnConnectionString:
         [
             ("postgres://dbadmin:{p}@db.example.com:5432/orders", "db.example.com:5432/orders"),
             ("mysql://root:{p}@10.10.10.10/shopdb", "/shopdb"),
-            ("mongodb+srv://svc:{p}@cluster0.example.mongodb.net/app", "cluster0.example.mongodb.net/app"),
+            (
+                "mongodb+srv://svc:{p}@cluster0.example.mongodb.net/app",
+                "cluster0.example.mongodb.net/app",
+            ),
             ("amqp://guest:{p}@broker.example.com:5672/vhost", "broker.example.com:5672/vhost"),
         ],
     )
@@ -94,10 +97,7 @@ class TestDsnConnectionString:
 
 class TestStructuredContextIsIdempotent:
     def test_re_scrubbing_is_a_fixed_point(self) -> None:
-        text = (
-            f"Authorization: Bearer {BEARER}\n"
-            f"conn postgres://u:{PASSWORD}@db.example.com/app\n"
-        )
+        text = f"Authorization: Bearer {BEARER}\nconn postgres://u:{PASSWORD}@db.example.com/app\n"
         once = scrub(text).text
         assert scrub(once).text == once
 

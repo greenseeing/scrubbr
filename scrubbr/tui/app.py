@@ -40,8 +40,7 @@ def residual_rows(residuals: list[Residual]) -> list[ResidualRow]:
         counts[residual.text] += 1
         reasons.setdefault(residual.text, residual.reason)
     return [
-        ResidualRow(text=text, count=count, reason=reasons[text])
-        for text, count in counts.items()
+        ResidualRow(text=text, count=count, reason=reasons[text]) for text, count in counts.items()
     ]
 
 
@@ -170,9 +169,7 @@ class ReviewApp(App[ReviewOutcome]):
     def _add(self, value: str) -> None:
         if value in self._decisions.additions:
             return
-        self._decisions = replace(
-            self._decisions, additions=(*self._decisions.additions, value)
-        )
+        self._decisions = replace(self._decisions, additions=(*self._decisions.additions, value))
         self._recompute()
 
     def action_accept(self) -> None:

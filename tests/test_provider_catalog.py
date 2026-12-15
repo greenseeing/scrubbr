@@ -133,11 +133,11 @@ class TestReScrubIsAFixedPoint:
 class TestProviderRulesDoNotBacktrack:
     def test_a_pathological_input_of_the_new_prefixes_completes_quickly(self) -> None:
         adversarial = (
-            "sk-proj-" + "a" * 100_000
-            + "AIza" + "b" * 100_000
-            + "glpat-" + "c" * 100_000
-            + "AccountKey=" + "d" * 100_000
-            + "pypi-AgEIcHlwaS5vcmc" + "e" * 100_000
+            ("sk-proj-" + "a" * 100_000)
+            + ("AIza" + "b" * 100_000)
+            + ("glpat-" + "c" * 100_000)
+            + ("AccountKey=" + "d" * 100_000)
+            + ("pypi-AgEIcHlwaS5vcmc" + "e" * 100_000)
         )
         start = time.monotonic()
         scrub(adversarial)

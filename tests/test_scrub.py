@@ -335,17 +335,13 @@ class TestDeclaredValueWrappingAnId:
     )
 
     def test_declaring_the_wrapper_scrubs_every_bare_copy_of_the_embedded_id(self) -> None:
-        out = scrubbed(
-            self.KEYGEN, identity=LocalIdentity(extra=("--name=1b22a1569a211d72.pem",))
-        )
+        out = scrubbed(self.KEYGEN, identity=LocalIdentity(extra=("--name=1b22a1569a211d72.pem",)))
         assert "1b22a1569a211d72" not in out, "the embedded key id leaked in the clear"
 
     def test_promotion_is_additive_so_the_wrapper_itself_still_scrubs(self) -> None:
         # The wrapper span is a distinct declared value; pulling the id out only ever scrubs
         # MORE, so both the wrapper and the bare id are removed.
-        result = scrub(
-            self.KEYGEN, identity=LocalIdentity(extra=("--name=1b22a1569a211d72.pem",))
-        )
+        result = scrub(self.KEYGEN, identity=LocalIdentity(extra=("--name=1b22a1569a211d72.pem",)))
         assert "1b22a1569a211d72" not in result.text
         assert result.counts[Kind.REDACTED] == 2
 
@@ -369,8 +365,10 @@ class TestDeclaredValueWrappingAnId:
     def test_a_role_hinted_wrapper_also_scrubs_the_embedded_id(self) -> None:
         # The leak reaches through every declaration flag, not just --also: --also-project /
         # --also-host classify PROJECT/HOSTNAME, so promotion keys on caller-declared origin.
-        for value, kind in (("proj-1b22a1569a211d72-prod", Kind.PROJECT),
-                            ("build-1b22a1569a211d72.internal", Kind.HOSTNAME)):
+        for value, kind in (
+            ("proj-1b22a1569a211d72-prod", Kind.PROJECT),
+            ("build-1b22a1569a211d72.internal", Kind.HOSTNAME),
+        ):
             out = scrubbed(
                 f"on {value} the key id: 1b22a1569a211d72 was minted",
                 identity=LocalIdentity(roles=((value, kind),)),
@@ -597,9 +595,7 @@ class TestReviewDecisions:
         assert out == "a [MAC] b [MAC]"
 
     def test_an_override_becomes_the_finding_alias(self) -> None:
-        result = scrub(
-            "hw aa:bb:cc:dd:ee:ff", overrides={(Kind.MAC, "aa:bb:cc:dd:ee:ff"): "[MAC]"}
-        )
+        result = scrub("hw aa:bb:cc:dd:ee:ff", overrides={(Kind.MAC, "aa:bb:cc:dd:ee:ff"): "[MAC]"})
         assert [f.alias for f in result.findings] == ["[MAC]"]
 
     def test_an_override_leaves_other_values_on_their_minted_aliases(self) -> None:

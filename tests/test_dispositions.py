@@ -103,9 +103,9 @@ class TestReDoS:
         # wedge the scanner in catastrophic backtracking.
         adversarial = (
             "ghp_" * 20_000
-            + "SK" + "a" * 100_000
-            + "-----BEGIN X-----\n" + "A" * 100_000
-            + "\n" + "aa:" * 50_000
+            + ("SK" + "a" * 100_000)
+            + ("-----BEGIN X-----\n" + "A" * 100_000)
+            + ("\n" + "aa:" * 50_000)
         )
         start = time.monotonic()
         scrub(adversarial)

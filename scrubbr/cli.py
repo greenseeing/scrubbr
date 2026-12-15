@@ -125,9 +125,7 @@ _ROLE_FLAGS: tuple[tuple[str, Kind], ...] = (
 
 def _roles(args: argparse.Namespace) -> tuple[tuple[str, Kind], ...]:
     return tuple(
-        (value, kind)
-        for role, kind in _ROLE_FLAGS
-        for value in getattr(args, f"also_{role}")
+        (value, kind) for role, kind in _ROLE_FLAGS for value in getattr(args, f"also_{role}")
     )
 
 
@@ -184,9 +182,7 @@ def main(
         args.infile = sys.stdin
     text = args.infile.read()
     base = LocalIdentity() if args.no_identity else LocalIdentity.local()
-    identity = replace(
-        base, extra=base.extra + tuple(args.also), roles=base.roles + _roles(args)
-    )
+    identity = replace(base, extra=base.extra + tuple(args.also), roles=base.roles + _roles(args))
     # One book for the whole run, so an interactive recompute can never re-mint aliases.
     book = AliasBook()
     result = scrub(text, identity, book)
