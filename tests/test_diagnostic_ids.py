@@ -146,10 +146,10 @@ class TestDiagnosticIdsAreDistinguishableAndIdempotent:
 class TestDiagnosticRulesDoNotBacktrack:
     def test_a_large_adversarial_input_completes_quickly(self) -> None:
         adversarial = (
-            "eui." + "a" * 200_000
-            + "SHA256:" + "b" * 200_000
-            + "ip=" + "1:" * 100_000
-            + "Serial Number: " + "c" * 200_000
+            ("eui." + "a" * 200_000)
+            + ("SHA256:" + "b" * 200_000)
+            + ("ip=" + "1:" * 100_000)
+            + ("Serial Number: " + "c" * 200_000)
         )
         start = time.monotonic()
         scrub(adversarial)
